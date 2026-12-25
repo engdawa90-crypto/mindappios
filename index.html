@@ -162,6 +162,8 @@
       padding: 0;
       width: 100%;
       height: 100%;
+      min-height: 100vh;
+      min-height: -webkit-fill-available;
       overflow: hidden;
       font-family: 'Cairo', 'Segoe UI', Tahoma, Arial, sans-serif;
       background: var(--mm-bg);
@@ -169,14 +171,6 @@
       -webkit-font-smoothing: antialiased;
       overscroll-behavior: none;
       -webkit-tap-highlight-color: transparent;
-    }
-    @supports (padding: env(safe-area-inset-top)) {
-      #mindmapView {
-        padding-top: max(8px, env(safe-area-inset-top));
-        padding-bottom: max(8px, env(safe-area-inset-bottom));
-        padding-left: max(10px, env(safe-area-inset-left));
-        padding-right: max(10px, env(safe-area-inset-right));
-      }
     }
 
     ::-webkit-scrollbar { width: 8px; height: 8px; }
@@ -187,19 +181,27 @@
     .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 
     /* =========================================================================
-       Main Shell Layout (100dvh Standalone App)
+       Main Shell Layout (Full-Bleed iOS Safe-Area Standalone App)
        ========================================================================= */
     #mindmapView {
+      position: fixed;
+      inset: 0;
       width: 100%;
-      height: 100dvh;
+      height: 100%;
       display: flex;
       flex-direction: column;
       gap: 8px;
-      padding: 8px 10px;
+      padding-top: calc(8px + env(safe-area-inset-top, 0px));
+      padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+      padding-left: calc(10px + env(safe-area-inset-left, 0px));
+      padding-right: calc(10px + env(safe-area-inset-right, 0px));
       background: var(--mm-bg);
     }
     #mindmapView.mm-fullscreen {
-      padding: 6px;
+      padding-top: calc(6px + env(safe-area-inset-top, 0px));
+      padding-bottom: calc(6px + env(safe-area-inset-bottom, 0px));
+      padding-left: calc(6px + env(safe-area-inset-left, 0px));
+      padding-right: calc(6px + env(safe-area-inset-right, 0px));
       gap: 6px;
     }
 
@@ -1911,7 +1913,7 @@
 
     @media (max-width: 768px) {
       #mindmapView {
-        padding: 4px 6px calc(68px + env(safe-area-inset-bottom)) 6px !important;
+        padding: calc(6px + env(safe-area-inset-top, 0px)) calc(6px + env(safe-area-inset-right, 0px)) calc(70px + env(safe-area-inset-bottom, 0px)) calc(6px + env(safe-area-inset-left, 0px)) !important;
         gap: 5px !important;
       }
       .mm-desk-only { display: none !important; }
